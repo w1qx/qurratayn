@@ -1,0 +1,315 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 30px rgba(26, 107, 107, 0.1);
+    padding: 0.75rem 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.logoWrapper {
+    position: relative;
+    width: 50px;
+    height: 50px;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.brand:hover .logo {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.logoGlow {
+    position: absolute;
+    inset: -5px;
+    background: radial-gradient(circle, rgba(212, 168, 75, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.brand:hover .logoGlow {
+    opacity: 1;
+}
+
+.brandName {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-shadow: none;
+    transition: color 0.3s ease;
+}
+
+.navbar.scrolled .brandName {
+    color: var(--primary);
+    text-shadow: none;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.link {
+    position: relative;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.navbar.scrolled .link {
+    color: var(--text);
+}
+
+.linkText {
+    position: relative;
+    z-index: 1;
+}
+
+.linkUnderline {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.link:hover .linkUnderline {
+    width: 100%;
+}
+
+.link:hover {
+    color: var(--accent-light);
+}
+
+.navbar.scrolled .link:hover {
+    color: var(--accent-dark);
+}
+
+.ctaBtn {
+    position: relative;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    color: white;
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(212, 168, 75, 0.4);
+    transition: all 0.3s ease;
+}
+
+.ctaBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 168, 75, 0.5);
+}
+
+.ctaShine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.ctaBtn:hover .ctaShine {
+    left: 100%;
+}
+
+.adminLink {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: rgba(212, 168, 75, 0.1);
+    border: 1px solid rgba(212, 168, 75, 0.2);
+    transition: all 0.3s ease;
+}
+
+.adminLink:hover {
+    background: rgba(212, 168, 75, 0.2);
+    border-color: rgba(212, 168, 75, 0.4);
+    transform: translateY(-1px);
+}
+
+.navbar.scrolled .adminLink {
+    color: var(--accent-dark);
+    background: rgba(212, 168, 75, 0.08);
+    border-color: rgba(212, 168, 75, 0.15);
+}
+
+.navbar.scrolled .adminLink:hover {
+    background: rgba(212, 168, 75, 0.15);
+}
+
+.menuBtn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menuBtn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled .menuBtn span {
+    background: var(--primary);
+}
+
+.menuBtn.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menuBtn.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menuBtn.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.75rem 1rem;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 2px 20px rgba(26, 107, 107, 0.1);
+    }
+
+    .navbar.scrolled {
+        padding: 0.6rem 1rem;
+    }
+
+    .menuBtn {
+        display: flex;
+        z-index: 10001;
+        position: relative;
+    }
+
+    .links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        z-index: 10000;
+        background: #0D4A4A;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 2rem;
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        transition: all 0.4s ease;
+    }
+
+    .links.open {
+        opacity: 1;
+        pointer-events: all;
+        visibility: visible;
+    }
+
+    .links .link {
+        font-size: 1.3rem;
+        color: white;
+        text-align: center;
+        padding: 0.6rem 1rem;
+    }
+
+    .links .link:hover {
+        color: #E8C778;
+    }
+
+    .links .linkUnderline {
+        background: #D4A84B;
+    }
+
+    .links .ctaBtn {
+        font-size: 1.1rem;
+        padding: 1rem 2.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .links .adminLink {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+        padding: 0.75rem 1.5rem;
+    }
+
+    .links .adminLink:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .brandName {
+        font-size: 1.1rem;
+    }
+
+    .logoWrapper {
+        width: 40px;
+        height: 40px;
+    }
+
+    .logo {
+        width: 40px;
+        height: 40px;
+    }
+}

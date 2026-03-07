@@ -1,0 +1,666 @@
+/* Loading & Error States */
+.loading {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: #2E8B8B;
+    background: #f8f9fa;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e9ecef;
+    border-top-color: #2E8B8B;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.errorPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #dc2626;
+    font-size: 1.2rem;
+    background: #f8f9fa;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    min-height: 100vh;
+    background: #eef1f4;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #1a4a4a 0%, #2E8B8B 100%);
+    color: white;
+    padding: 0 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.headerContent {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.headerIcon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.title {
+    font-size: 1.3rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.headerSub {
+    font-size: 0.8rem;
+    margin: 0;
+    opacity: 0.7;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.backBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    text-decoration: none;
+}
+
+.backBtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.logoutBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(220, 38, 38, 0.15);
+    color: #fecaca;
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.logoutBtn:hover {
+    background: rgba(220, 38, 38, 0.25);
+    color: white;
+}
+
+/* Main Content Area */
+.main {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    gap: 1.5rem;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.sidebarTitle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.navBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: white;
+    border: 1px solid transparent;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    text-align: right;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    color: #555;
+}
+
+.navBtn:hover {
+    background: #eef7f7;
+    color: #2E8B8B;
+}
+
+.navBtn.active {
+    background: linear-gradient(135deg, #2E8B8B 0%, #1a5a5a 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(46, 139, 139, 0.25);
+}
+
+.navIcon {
+    font-size: 1.1rem;
+}
+
+/* Content Panel */
+.content {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    border: 1.5px solid #d8e0e8;
+}
+
+/* Messages */
+.message {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-8px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.messageSuccess {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    color: #059669;
+    border: 1px solid rgba(5, 150, 105, 0.15);
+}
+
+.messageError {
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    color: #dc2626;
+    border: 1px solid rgba(220, 38, 38, 0.15);
+}
+
+/* Form */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+    color: #1a4a4a;
+    margin: 0 0 0.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #c8dede;
+    font-weight: 700;
+}
+
+.sectionIcon {
+    font-size: 1.2rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.field input,
+.field textarea,
+.field select {
+    padding: 0.8rem 1rem;
+    border: 2px solid #c8d0da;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background: #f9fbfc;
+    color: #333;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    outline: none;
+    border-color: #2E8B8B;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(46, 139, 139, 0.08);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.select {
+    cursor: pointer;
+    appearance: auto;
+}
+
+/* Programs List */
+.programsList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.programCard {
+    background: #f8fafb;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.programCard:hover {
+    border-color: #d0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.programHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.programNumber {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #2E8B8B;
+    background: rgba(46, 139, 139, 0.1);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+}
+
+.removeBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #bbb;
+    transition: all 0.2s ease;
+}
+
+.removeBtn:hover:not(:disabled) {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.15);
+}
+
+.removeBtn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.programFields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Add Button */
+.addBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: none;
+    border: 2px dashed #d0e0e0;
+    padding: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    color: #888;
+}
+
+.addBtn:hover {
+    border-color: #2E8B8B;
+    color: #2E8B8B;
+    background: rgba(46, 139, 139, 0.03);
+}
+
+/* Save Area */
+.saveArea {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #c8dede;
+}
+
+.saveBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #2E8B8B 0%, #1a5a5a 100%);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.saveBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(46, 139, 139, 0.3);
+}
+
+.saveBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.savingSpinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+/* Governance Section Styles */
+.govSection {
+    background: #f4f9f9;
+    border: 1.5px solid #c0d8d8;
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.govSection:hover {
+    border-color: #d0e0e0;
+}
+
+.govSectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.govSectionInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.govSectionBadge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #2E8B8B;
+    background: rgba(46, 139, 139, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.govSectionTitle {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    background: transparent;
+    color: #333;
+    transition: all 0.2s;
+}
+
+.govSectionTitle:hover {
+    background: white;
+    border-color: #e0e0e0;
+}
+
+.govSectionTitle:focus {
+    outline: none;
+    background: white;
+    border-color: #2E8B8B;
+    box-shadow: 0 0 0 3px rgba(46, 139, 139, 0.08);
+}
+
+.govSectionActions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.govExpandBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #888;
+    transition: all 0.2s ease;
+}
+
+.govExpandBtn:hover {
+    background: #eef7f7;
+    color: #2E8B8B;
+    border-color: rgba(46, 139, 139, 0.15);
+}
+
+.govItems {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.govItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 1rem;
+    transition: border-color 0.2s;
+}
+
+.govItem:hover {
+    border-color: #d0e0e0;
+}
+
+.govItemFields {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.govItemPdf {
+    width: 100%;
+}
+
+.pdfUploadRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.pdfFileInput {
+    display: none;
+}
+
+.pdfUploadBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: linear-gradient(135deg, #e67e22, #d35400);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.pdfUploadBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+}
+
+.pdfViewLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: #2E8B8B;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    background: rgba(46, 139, 139, 0.08);
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.pdfViewLink:hover {
+    background: rgba(46, 139, 139, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        padding: 0 1rem;
+    }
+
+    .headerContent {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .main {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0.5rem;
+    }
+
+    .sidebarTitle {
+        display: none;
+    }
+
+    .navBtn {
+        white-space: nowrap;
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .content {
+        padding: 1.25rem;
+    }
+
+    .headerActions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .govSectionHeader {
+        flex-wrap: wrap;
+    }
+
+    .pdfUploadRow {
+        flex-wrap: wrap;
+    }
+}

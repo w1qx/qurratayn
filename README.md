@@ -74,21 +74,15 @@ pm2 startup
 ### 6. Set Up Nginx Reverse Proxy (Recommended)
 You shouldn't serve your app directly on port `3000` to the wider internet. Instead, configure a reverse proxy like Nginx to proxy standard port 80 (HTTP) and 443 (HTTPS) traffic to `http://localhost:3000`. 
 
-Example Nginx block:
-```nginx
-server {
-    listen 80;
-    server_name yourdomain.com www.yourdomain.com;
+An `nginx.conf` file has been provided in this directory. When you are on your Ubuntu server, you can copy the contents of this `.conf` file into `/etc/nginx/sites-available/`.
 
-    location / {
-        proxy_pass http://localhost:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_cache_bypass $http_upgrade;
-    }
-}
+For example, replace `yourdomain.com` with `qurratayn.org` in the file. After saving it on the server, link it to `sites-enabled` and reload Nginx:
+
+```bash
+sudo cp nginx.conf /etc/nginx/sites-available/frontend.conf
+# Edit the server_name in the copied file: sudo nano /etc/nginx/sites-available/frontend.conf
+sudo ln -s /etc/nginx/sites-available/frontend.conf /etc/nginx/sites-enabled/
+sudo systemctl reload nginx
 ```
 
 ## Learn More

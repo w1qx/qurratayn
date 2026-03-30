@@ -11,10 +11,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_SA",
   },
-  icons: {
-    icon: '/images/logo.png',
-    apple: '/images/logo.png',
-  },
 };
 
 export default function RootLayout({

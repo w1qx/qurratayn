@@ -122,7 +122,7 @@ export default function SectionDetailPage({ params }: { params: Promise<{ sectio
                                         {item.pdfUrl ? (
                                             <>
                                                 <a
-                                                    href={`${API_URL}${item.pdfUrl}`}
+                                                    href={`${item.pdfUrl}`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className={styles.viewBtn}
@@ -131,7 +131,7 @@ export default function SectionDetailPage({ params }: { params: Promise<{ sectio
                                                     عرض
                                                 </a>
                                                 <a
-                                                    href={`${API_URL}${item.pdfUrl}`}
+                                                    href={`${item.pdfUrl}`}
                                                     download
                                                     className={styles.downloadBtn}
                                                 >

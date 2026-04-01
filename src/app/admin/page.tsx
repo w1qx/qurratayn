@@ -560,7 +560,7 @@ export default function AdminDashboard() {
                                                                         </label>
                                                                         {item.pdfUrl && (
                                                                             <a
-                                                                                href={item.pdfUrl.startsWith('http') ? item.pdfUrl : `http://localhost:5001${item.pdfUrl}`}
+                                                                                href={item.pdfUrl.startsWith('http') ? item.pdfUrl : item.pdfUrl}
                                                                                 target="_blank"
                                                                                 rel="noopener noreferrer"
                                                                                 className={styles.pdfViewLink}
